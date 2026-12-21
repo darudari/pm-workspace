@@ -86,7 +86,7 @@ function AIWorkspace() {
     </aside>
     <form class="mochat" id="mochat" autocomplete="off">
      <button type="button" class="moic" title="음성 입력 (준비 중)" aria-label="음성 입력 (준비 중)" disabled>${svg('mic')}</button>
-     <input id="moin" type="text" maxlength="120" placeholder="사업PM될래용에게 요청하기" aria-label="사업PM될래용에게 요청하기">
+     <input id="moin" type="text" maxlength="120" placeholder="사업PM될래용에게 일정·일감 물어보기" aria-label="사업PM될래용에게 일정·일감 물어보기">
      <button type="button" class="moic" title="파일 첨부 (준비 중)" aria-label="파일 첨부 (준비 중)" disabled>${svg('plus')}</button>
      <button type="submit" class="mosend" aria-label="보내기">${svg('send', 18)}</button>
     </form>
@@ -1102,13 +1102,25 @@ function AIWorkspace() {
   let lastJob = null;
   btnD.addEventListener('click', () => { const o = lastJob?.open; if (o) window.dispatchEvent(new CustomEvent('me:open', { detail: o })); });
   btnA.addEventListener('click', () => { btnA.textContent = '승인됨'; btnA.disabled = true; });
-  form.addEventListener('submit', e => { e.preventDefault(); if (demoOn) setDemo(false); const q = inp.value.trim() || '오늘 Steam 동향'; inp.value = ''; if (isStudyQ(q)) runStudy(q); else runTask(q); });
+  // Steam 게임 분석(runTask)·데모: 관리 사이트라 잠시 뺐다 (2026-12-21). 다시 쓰려면 true로만 바꾸면 된다 (코드는 그대로 둠)
+  const STEAM_TASK = false;
+  form.addEventListener('submit', e => {
+    e.preventDefault(); if (demoOn) setDemo(false);
+    const q = inp.value.trim() || (STEAM_TASK ? '오늘 Steam 동향' : '이번 주 일정'); inp.value = '';
+    if (isStudyQ(q)) runStudy(q);
+    else if (STEAM_TASK) runTask(q);
+    else if (!running) {   // 일정·일감 질문이 아니면 분석하지 않고 안내만
+      sumEl.innerHTML = `<p class="moempty">일정·일감·회의·멤버에 대해 물어봐 주세요. 예: <b>이번 주 일정</b>, <b>남은 일감</b>, <b>다음 회의</b></p>`;
+      btnD.disabled = btnA.disabled = true; emote(luda, 'think', 1600);
+    }
+  });
   // 데모 모드: 실제 업무 이벤트 없이 협업 흐름(회의·작업·오류·재시도·성공·하이파이브)을 반복
   const demoBtn = $('modemo');
   const setDemo = v => { demoOn = v; demoBtn.setAttribute('aria-pressed', String(v)); demoBtn.classList.toggle('on', v); if (v) demoLoop(); };
   async function demoLoop() { while (demoOn) { if (!running) await runTask('데모', true); await pace(6000); } }
   demoBtn.addEventListener('click', () => setDemo(!demoOn));
-  if (/[?&]demo=1/.test(location.search)) setTimeout(() => setDemo(true), 1500);
+  if (!STEAM_TASK) demoBtn.style.display = 'none';                   // 데모 = Steam 분석 흐름 → 같이 숨김
+  else if (/[?&]demo=1/.test(location.search)) setTimeout(() => setDemo(true), 1500);
   const fold = $('mofold');
   const setFold = f => { panel.classList.toggle('folded', f); fold.setAttribute('aria-expanded', String(!f)); fold.setAttribute('aria-label', f ? '작업 패널 펼치기' : '작업 패널 접기'); setTimeout(layout, 420); };
   fold.addEventListener('click', () => setFold(!panel.classList.contains('folded')));

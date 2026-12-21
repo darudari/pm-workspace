@@ -65,6 +65,14 @@
    <footer class="mefoot" id="mefoot"></footer>
   </div>`;
 
+  // 게임 · 장르 비교 · 순위 변동 탭: 관리 사이트라 잠시 뺐다 (2026-12-21). 다시 보이려면 true로만 바꾸면 된다 (코드는 그대로 둠)
+  const GAME_TABS = false;
+  const TABS_ON = GAME_TABS ? null : ['office', 'study'];
+  if (!GAME_TABS) {
+    view.querySelectorAll('[data-t]').forEach(b => { if (!TABS_ON.includes(b.dataset.t)) b.style.display = 'none'; });
+    const bell = $('mebell'); if (bell) bell.style.display = 'none';      // 벨 = 오늘 순위 변동 → 같이 숨김
+  }
+
   // 일정 관리 탭 (mestudy.js · mestudy.css): Workspace 안에서만 불러온다
   { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'mestudy.css'; document.head.append(l);
     const sc = document.createElement('script'); sc.src = 'mestudy.js'; document.head.append(sc); }
@@ -83,6 +91,7 @@
 
   // ---------- 탭
   const setTab = t => {
+    if (TABS_ON && !TABS_ON.includes(t)) t = 'office';                // 숨긴 탭으로 가라는 요청(저장된 탭, 오피스 '상세 확인')은 오피스로
     UI.tab = t; keep();
     view.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
     view.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p !== t);
@@ -317,7 +326,7 @@
     // 들어올 때는 항상 홈(오피스)부터 (데이터 오기 전에도 밝은 공간). 디스코드 알림 링크는 ?tab=study 로 스터디 탭을 바로 연다
     const first = new URLSearchParams(location.search).get('tab') === 'study' && !route.done ? 'study' : 'office'; route.done = true;
     UI.tab = first; setTab(first);
-    if (DATA) drawAll(); else load();
+    if (DATA) drawAll(); else if (GAME_TABS) load();               // 게임 탭을 뺀 동안은 Steam 수치를 불러오지 않음
     window.scrollTo(0, 0);
   };
   addEventListener('hashchange', () => setTimeout(route, 45));
