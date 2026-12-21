@@ -1,0 +1,161 @@
+/* 개인 화면 (#me): Steam 게임 분석. 오피스와 같은 어두운 바탕, 포인트 색만 민트 */
+#view-me{--mk:#5ec8a0;--mk2:rgba(94,200,160,.16);--kr:#5ec8a0;--oth:#7b8494;--upc:#5ec8a0;--dnc:#f0826b}
+#view-me .mew{background:#0b0d12;border-radius:22px;padding:18px 20px 14px;min-height:calc(100vh - 40px);color:#e6e9ef;display:flex;flex-direction:column;gap:12px}
+#view-me.slin .mew{animation:meslide .32s ease-out}
+@keyframes meslide{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+#view-me button{font:inherit;cursor:pointer;color:inherit}
+#view-me .mehd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#view-me .metitle{margin:0;font-size:18px}
+#view-me .meback{color:var(--mu);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:10px;border:1px solid var(--line)}
+#view-me .meback:hover{color:#fff;border-color:var(--line2)}
+#view-me .metabs{display:flex;gap:4px;background:rgba(255,255,255,.05);padding:4px;border-radius:12px}
+#view-me .metabs button{background:none;border:0;color:var(--mu);padding:7px 14px;border-radius:9px;font-size:14px;font-weight:600}
+#view-me .metabs button[aria-selected=true]{background:var(--mk2);color:var(--mk)}
+#view-me .medate{margin-left:auto;color:var(--mu);font-size:13px}
+#view-me .mecounts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#view-me .mecnt{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:14px;padding:10px 14px;text-align:left}
+#view-me .mecnt.on{border-color:var(--mk);background:var(--mk2)}
+#view-me .mecnt small{display:block;color:var(--mu);font-size:12px}
+#view-me .mecnt b{font-size:22px;font-variant-numeric:tabular-nums}
+#view-me .mepane[hidden]{display:none}
+#view-me .mefilt{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+#view-me .mechips{display:flex;gap:4px;flex-wrap:wrap}
+#view-me .mechip{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px}
+#view-me .mechip.on{border-color:var(--mk);color:var(--mk);background:var(--mk2)}
+#view-me .mechips.sm .mechip{padding:3px 10px;font-size:12px}
+#view-me input,#view-me select{background:rgba(0,0,0,.35);border:1px solid var(--line);color:inherit;border-radius:9px;padding:7px 10px;font:inherit;font-size:14px}
+#view-me #meq{flex:1;min-width:120px}
+#view-me input:focus,#view-me select:focus{outline:2px solid var(--mk2);border-color:var(--mk)}
+#view-me .megrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:12px;align-items:start}
+#view-me .mecard{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-width:0}
+#view-me .mech{display:flex;align-items:baseline;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+#view-me .mech h3{margin:0;font-size:15px}
+#view-me .mech small{color:var(--mu);font-size:12px;margin-left:auto}
+#view-me ul{list-style:none;margin:0;padding:0}
+#view-me .mehead,#view-me .melist li{display:grid;grid-template-columns:minmax(0,1fr) 128px 64px 44px 44px;gap:8px;align-items:center}
+#view-me .mehead{color:var(--mu);font-size:11.5px;padding:0 10px 6px;border-bottom:1px solid var(--line)}
+#view-me .mehead span:nth-child(n+3){text-align:right}
+#view-me .melist ul{max-height:calc(100vh - 290px);overflow:auto}
+#view-me .melist li{padding:8px 10px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+#view-me .melist li:hover{background:rgba(255,255,255,.04)}
+#view-me .melist li.on{background:var(--mk2);border-color:rgba(94,200,160,.35)}
+#view-me .melist li:focus-visible{outline:2px solid var(--mk)}
+#view-me .men{min-width:0}
+#view-me .men b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#view-me .men span{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px;align-items:center}
+#view-me em{font-style:normal;color:var(--mu);font-size:11.5px}
+#view-me .meb{font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:6px;border:1px solid var(--line2);color:#cfd5df;white-space:nowrap}
+#view-me .meb.kr{border-color:var(--kr);color:var(--kr)}
+#view-me .meb.soon{border-color:var(--stale);color:var(--stale)}
+#view-me .meb.fresh{border-color:var(--kr);color:#0b0d12;background:var(--kr)}
+#view-me .mee.e출시{border-color:var(--stale);color:var(--stale)}
+#view-me .meb.watch{border-style:dashed;color:var(--mu)}
+#view-me .mec{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+#view-me .mec b{font-variant-numeric:tabular-nums;font-size:13.5px;min-width:38px;text-align:right}
+#view-me .mesp path{fill:none;stroke:var(--mk);stroke-width:1.5;opacity:.85}
+#view-me .mew2,#view-me .mer,#view-me .med{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+#view-me .up{color:var(--upc)}#view-me .dn{color:var(--dnc)}
+#view-me .meco{color:var(--kr)!important}
+#view-me .mefnow{color:var(--mu);font-size:12.5px;margin:-4px 0 8px}
+#view-me .mefnow:empty{display:none}
+#view-me .mereset{background:none;border:1px solid var(--mk);color:var(--mk)!important;border-radius:8px;padding:3px 10px;font-size:12.5px;margin-left:6px}
+#view-me .meempty{color:var(--mu);font-size:13px;padding:10px;display:block;cursor:default}
+#view-me .medetail{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+#view-me .medh{display:flex;gap:10px;align-items:flex-start}
+#view-me .medh>div{flex:1;min-width:0}
+#view-me .medh h3{margin:0;font-size:18px}
+#view-me .medh p{margin:2px 0 6px;color:var(--mu);font-size:12.5px}
+#view-me .medh span{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+#view-me .mest{color:var(--mk);text-decoration:none;font-size:13px;border:1px solid var(--line);padding:5px 10px;border-radius:9px;white-space:nowrap}
+#view-me h4{margin:16px 0 8px;font-size:13.5px;color:#cfd5df}
+#view-me h4 small{color:var(--mu);font-weight:400;font-size:11.5px;margin-left:4px}
+#view-me .metiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#view-me .metiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#view-me .met{background:rgba(255,255,255,.035);border-radius:11px;padding:8px 10px;min-width:0}
+#view-me .met small{display:block;color:var(--mu);font-size:11.5px}
+#view-me .met b{display:block;font-size:17px;font-variant-numeric:tabular-nums;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#view-me .met em{display:block;margin-top:2px;line-height:1.3}
+#view-me .met.up b{color:var(--upc)}#view-me .met.dn b{color:var(--dnc)}
+#view-me .met.est{background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 6px,rgba(255,255,255,.015) 6px 12px)}
+#view-me .met.est small::after{content:" · 추정";color:var(--stale)}
+#view-me .mechart{position:relative;min-height:60px}
+#view-me .mechart svg{display:block;max-width:100%;touch-action:pan-y}
+#view-me .mechart .grid{stroke:rgba(255,255,255,.07)}
+#view-me .mechart .ax{fill:var(--mu);font-size:10.5px}
+#view-me .mechart .ln{fill:none;stroke:var(--mk);stroke-width:2;stroke-linejoin:round}
+#view-me .mechart .ar{fill:var(--mk2)}
+#view-me .mechart .xh{stroke:rgba(255,255,255,.3);stroke-dasharray:3 3}
+#view-me .mechart .dot{fill:var(--mk);stroke:#0b0d12;stroke-width:2}
+#view-me .mechart .tip{position:absolute;top:0;background:#1b2230;border:1px solid var(--line2);border-radius:8px;padding:4px 8px;pointer-events:none;width:100px}
+#view-me .mechart .tip small{display:block;color:var(--mu);font-size:10.5px}
+#view-me .meyt li{display:flex;flex-direction:column;padding:6px 0;border-bottom:1px solid var(--line)}
+#view-me .meyt a{color:#e6e9ef;text-decoration:none;font-size:13px}
+#view-me .meyt a:hover{color:var(--mk)}
+#view-me .melink{margin-top:10px;background:none;border:1px solid var(--line);border-radius:9px;padding:6px 12px;font-size:13px;color:var(--mk)}
+#view-me .metbl{width:100%;border-collapse:collapse;font-size:13px}
+#view-me .metbl th{color:var(--mu);font-weight:500;font-size:11.5px;text-align:left;padding:6px;border-bottom:1px solid var(--line)}
+#view-me .metbl td{padding:7px 6px;border-bottom:1px solid var(--line)}
+#view-me .metbl .n{text-align:right;font-variant-numeric:tabular-nums}
+#view-me .metbl tbody tr{cursor:pointer}
+#view-me .metbl tbody tr:hover{background:rgba(255,255,255,.04)}
+#view-me .metbl tr.on td{background:var(--mk2)}
+#view-me .mek{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--oth);margin:0 3px 0 8px;vertical-align:-1px}
+#view-me .mek.kr{background:var(--kr)}
+#view-me .mebl,#view-me .mebr{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr) 40px 40px;gap:8px;align-items:center}
+#view-me .mebl{color:var(--mu);font-size:11.5px;padding:0 4px 6px}
+#view-me .mebr{width:100%;background:none;border:0;padding:4px;border-radius:8px;text-align:left;font-size:12.5px}
+#view-me .mebr:hover{background:rgba(255,255,255,.05)}
+#view-me .mebr .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#view-me .mebr .bar{display:flex;align-items:center;gap:6px;min-width:0}
+#view-me .mebr .bar i{height:12px;border-radius:0 4px 4px 0;background:var(--oth)}
+#view-me .mebr .bar i.kr{background:var(--kr)}
+#view-me .mebr .bar em{font-size:11px;white-space:nowrap}
+#view-me .n{text-align:right;font-variant-numeric:tabular-nums}
+#view-me .merl{margin:0 0 12px;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+#view-me .merl b{display:block;font-size:14px}
+#view-me .merl span{color:var(--mu);font-size:12.5px}
+#view-me .meflow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px;font-size:12.5px}
+#view-me .meflow i{font-style:normal;color:var(--mu);font-size:11.5px}
+#view-me .meflow .s{border:1px solid var(--line2);border-radius:8px;padding:3px 8px}
+#view-me .meflow .s.new,#view-me .meflow .s.top{border-color:var(--mk);color:var(--mk)}
+#view-me .meflow .s.watch{border-style:dashed}
+#view-me .meflow .s.drop{color:var(--mu)}
+#view-me .mehint{color:var(--mu);font-size:12px;margin:10px 0 0}
+#view-me .meev{margin-top:8px;max-height:calc(100vh - 300px);overflow:auto}
+#view-me .meev li{display:grid;grid-template-columns:42px 64px minmax(0,1fr);gap:4px 8px;align-items:center;padding:6px 2px;border-bottom:1px solid var(--line);font-size:13px}
+#view-me .meev time{color:var(--mu);font-size:12px;font-variant-numeric:tabular-nums}
+#view-me .meev button{background:none;border:0;text-align:left;padding:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#view-me .meev button:not([disabled]):hover{color:var(--mk)}
+#view-me .meev button[disabled]{color:var(--mu);cursor:default}
+#view-me .meev em{grid-column:3}
+#view-me .mee{font-style:normal;font-size:11px;border-radius:6px;padding:1px 6px;border:1px solid var(--line2);text-align:center}
+#view-me .mee.e진입,#view-me .mee.e안착,#view-me .mee.e재진입{border-color:var(--mk);color:var(--mk)}
+#view-me .mee.e관찰{border-style:dashed;color:var(--mu)}
+#view-me .mee.e이탈{color:var(--mu)}
+#view-me .mefoot{color:var(--mu);font-size:11.5px;margin-top:auto}
+/* 오피스에서만 보이는 오른쪽 끝 화살표 */
+.meedge{display:none;position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:40;width:22px;height:64px;align-items:center;justify-content:center;color:rgba(255,255,255,.28);background:rgba(255,255,255,.03);border-radius:10px 0 0 10px;text-decoration:none;font-size:22px}
+.meedge:hover{color:#fff;background:rgba(255,255,255,.1)}
+body:has(#view-office:not([hidden])) .meedge{display:flex}
+body.me-on .ofback{display:none!important}
+@media(max-width:900px){
+ #view-me .megrid{grid-template-columns:minmax(0,1fr)}
+ #view-me .medetail{position:static;max-height:none}
+ #view-me .melist ul{max-height:60vh}
+ #view-me .mecounts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #view-me .mecounts .mecnt:first-child{grid-column:1/-1}
+ #view-me .metiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ #view-me .mew{padding:14px 10px;border-radius:0}
+ #view-me .metabs{order:3;width:100%}
+ #view-me .metabs button{flex:1;padding:7px 6px}
+ #view-me .mehead,#view-me .melist li{grid-template-columns:minmax(0,1fr) 104px 54px}
+ #view-me .mehead span:nth-child(n+4),#view-me .melist li .mer,#view-me .melist li .med{display:none}
+ #view-me .mec svg{width:56px}
+ #view-me .metiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #view-me .met b{font-size:15px}
+ #view-me .mebl,#view-me .mebr{grid-template-columns:minmax(0,96px) minmax(0,1fr) 36px 34px}
+}
+#view-me .meoffice{min-height:60vh}  /* 오피스(홈): 아직 빈 탭 */
+#view-me .mecounts[hidden]{display:none}

@@ -1,1 +1,16 @@
 # pm-workspace
+
+게임 개발 프로젝트 **Workspace** 사이트: https://darudari.github.io/pm-workspace/
+
+| 탭 | 내용 |
+|---|---|
+| 오피스 | 3D 오피스. 로봇 = 프로젝트 멤버, 사업PM될래용 = 관리자 |
+| 일정 관리 | 다음 일정, 멤버 현황, 일감 일정표 (`?tab=study`) |
+| 게임 · 장르 비교 · 순위 변동 | Steam 게임 분석 |
+
+- 2026-12-21, 포트폴리오 사이트(`tfd-pm-workspace`, 업데이트 판단 AI)에서 Workspace만 떼어 옮겼어요. 예전 주소의 `#me` 링크는 이 사이트로 자동으로 넘어와요.
+- **화면 코드는 이 저장소**에 있어요: `index.html`, `me.js`, `meoffice.js`, `mestudy.js`, `me.css`, `meoffice.css`, `mestudy.css` (`style.css`는 공통 변수용, `vendor/`는 three.js).
+- **데이터는 `tfd-pm-workspace`의 자동 수집**이 그대로 만들어요. 이 사이트는 `index.html`의 `window.WS_DATA` 주소에서 읽어 와요.
+  - `steam_games.json`: 3시간마다 Steam·YouTube 공개 수치
+  - `study.json`, `study_schedule.json`: 관리 시트 → Apps Script → `pm-meetings` → 공개용 칸만 복사
+- 운영 비용 0: GitHub Pages만 써요. AI 호출 없음.
