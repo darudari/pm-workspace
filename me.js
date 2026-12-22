@@ -23,7 +23,7 @@
     ${document.getElementById('view-office') ? '<a class="meback" href="#office" aria-label="업무 화면으로">‹ 업무</a>' : ''}
     <span class="melogo"><i aria-hidden="true"></i>Workspace</span>
     <div class="metabs" role="tablist" aria-label="Steam 게임 분석 보기">
-     <button role="tab" data-t="office"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='3' y='7' width='18' height='13' rx='2.5'/><path d='M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2'/><path d='M3 12h18'/></svg>오피스</button><button role="tab" data-t="study"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z'/><path d='M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5'/><path d='M9 8h7'/></svg>일정 관리</button><button role="tab" data-t="list"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M7 9h4'/><path d='M9 7v4'/><circle cx='15.5' cy='9.5' r='1'/><circle cx='17.5' cy='11.5' r='1'/><path d='M7.5 5h9a5 5 0 0 1 4.9 6l-.9 4.4a2.5 2.5 0 0 1-4.3 1.2L14 14.5h-4l-2.2 2.1a2.5 2.5 0 0 1-4.3-1.2L2.6 11A5 5 0 0 1 7.5 5z'/></svg>게임</button><button role="tab" data-t="genre"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M4 20V10'/><path d='M9.5 20V4'/><path d='M15 20v-7'/><path d='M20.5 20V8'/></svg>장르 비교</button><button role="tab" data-t="rank"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='4' y='3' width='16' height='18' rx='2.5'/><path d='M8 8h8'/><path d='M8 12h8'/><path d='M8 16h5'/></svg>순위 변동</button>
+     <button role="tab" data-t="office"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='3' y='7' width='18' height='13' rx='2.5'/><path d='M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2'/><path d='M3 12h18'/></svg>오피스</button><button role="tab" data-t="study"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z'/><path d='M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5'/><path d='M9 8h7'/></svg>일정 관리</button><button role="tab" data-t="ms"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M5 21V4'/><path d='M5 4h12l-2.5 4L17 12H5'/></svg>마일스톤</button><button role="tab" data-t="meet"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M20 4H4a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 4 17h3v4l5-4h8a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 20 4z'/><path d='M8 9h8'/><path d='M8 12.5h5'/></svg>회의</button><button role="tab" data-t="report"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M4 20h16'/><path d='M7 16v-4'/><path d='M12 16V6'/><path d='M17 16V9'/></svg>리포트</button><button role="tab" data-t="list"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M7 9h4'/><path d='M9 7v4'/><circle cx='15.5' cy='9.5' r='1'/><circle cx='17.5' cy='11.5' r='1'/><path d='M7.5 5h9a5 5 0 0 1 4.9 6l-.9 4.4a2.5 2.5 0 0 1-4.3 1.2L14 14.5h-4l-2.2 2.1a2.5 2.5 0 0 1-4.3-1.2L2.6 11A5 5 0 0 1 7.5 5z'/></svg>게임</button><button role="tab" data-t="genre"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M4 20V10'/><path d='M9.5 20V4'/><path d='M15 20v-7'/><path d='M20.5 20V8'/></svg>장르 비교</button><button role="tab" data-t="rank"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='4' y='3' width='16' height='18' rx='2.5'/><path d='M8 8h8'/><path d='M8 12h8'/><path d='M8 16h5'/></svg>순위 변동</button>
     </div>
     <span class="medate" id="medate"></span>
     <button type="button" class="meicon" id="mebell" title="오늘 순위 변동" aria-label="오늘 순위 변동 보기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg><em id="mebelln"></em></button>
@@ -33,6 +33,9 @@
    <div class="mebody">
     <div class="mepane meoffice" data-p="office" aria-label="오피스"></div>
     <div class="mepane mestudy" data-p="study" id="mestudy" aria-label="일정 관리"><p class="meempty">일정 관리 정보를 불러오는 중…</p></div>
+    <div class="mepane mestudy" data-p="ms" id="mpms" aria-label="마일스톤"><p class="meempty">불러오는 중…</p></div>
+    <div class="mepane mestudy" data-p="meet" id="mpmeet" aria-label="회의"><p class="meempty">불러오는 중…</p></div>
+    <div class="mepane mestudy" data-p="report" id="mpreport" aria-label="리포트"><p class="meempty">불러오는 중…</p></div>
     <div class="mepane" data-p="list">
      <div class="mefilt">
       <div class="mechips" id="mechips"></div>
@@ -67,7 +70,8 @@
 
   // 게임 · 장르 비교 · 순위 변동 탭: 관리 사이트라 잠시 뺐다 (2026-12-21). 다시 보이려면 true로만 바꾸면 된다 (코드는 그대로 둠)
   const GAME_TABS = false;
-  const TABS_ON = GAME_TABS ? null : ['office', 'study'];
+  const PROJ_TABS = ['study', 'ms', 'meet', 'report'];           // 프로젝트 관리 탭: 일정 관리(mestudy.js) · 마일스톤 · 회의 · 리포트(meproj.js)
+  const TABS_ON = GAME_TABS ? null : ['office', ...PROJ_TABS];
   if (!GAME_TABS) {
     view.querySelectorAll('[data-t]').forEach(b => { if (!TABS_ON.includes(b.dataset.t)) b.style.display = 'none'; });
     const bell = $('mebell'); if (bell) bell.style.display = 'none';      // 벨 = 오늘 순위 변동 → 같이 숨김
@@ -76,6 +80,8 @@
   // 일정 관리 탭 (mestudy.js · mestudy.css): Workspace 안에서만 불러온다
   { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'mestudy.css'; document.head.append(l);
     const sc = document.createElement('script'); sc.src = 'mestudy.js'; document.head.append(sc); }
+  { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'meproj.css'; document.head.append(l);
+    const sc = document.createElement('script'); sc.src = 'meproj.js'; document.head.append(sc); }
 
   // ---------- 데이터
   async function load() {
@@ -95,9 +101,9 @@
     UI.tab = t; keep();
     view.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
     view.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p !== t);
-    const mc = $('mecounts'); if (mc) mc.hidden = t === 'office' || t === 'study'; const mf = $('mefoot'); if (mf) mf.hidden = t === 'study';  // 일정 관리 탭: Steam 출처 줄 숨김  // 오피스(홈): 게임 수 카드 숨김
+    const mc = $('mecounts'); if (mc) mc.hidden = t === 'office' || PROJ_TABS.includes(t); const mf = $('mefoot'); if (mf) mf.hidden = PROJ_TABS.includes(t);  // 일정 관리 탭: Steam 출처 줄 숨김  // 오피스(홈): 게임 수 카드 숨김
     view.classList.toggle('me-office', t === 'office');
-    view.classList.toggle('me-study', t === 'study');             // 일정 관리: 오피스와 같은 라벤더 글래스 (mestudy.css)           // 밝은 3D 공간 (meoffice.js)
+    view.classList.toggle('me-study', PROJ_TABS.includes(t));             // 일정 관리: 오피스와 같은 라벤더 글래스 (mestudy.css)           // 밝은 3D 공간 (meoffice.js)
     window.dispatchEvent(new CustomEvent('me:tab', { detail: t }));
   };
   $('mebell').addEventListener('click', () => setTab('rank'));
@@ -324,7 +330,7 @@
     const back = $('ofback'); if (back) back.hidden = true;
     view.classList.remove('slin'); void view.offsetWidth; view.classList.add('slin');
     // 들어올 때는 항상 홈(오피스)부터 (데이터 오기 전에도 밝은 공간). 디스코드 알림 링크는 ?tab=study 로 스터디 탭을 바로 연다
-    const first = new URLSearchParams(location.search).get('tab') === 'study' && !route.done ? 'study' : 'office'; route.done = true;
+    const want = new URLSearchParams(location.search).get('tab'), first = PROJ_TABS.includes(want) && !route.done ? want : 'office'; route.done = true;
     UI.tab = first; setTab(first);
     if (DATA) drawAll(); else if (GAME_TABS) load();               // 게임 탭을 뺀 동안은 Steam 수치를 불러오지 않음
     window.scrollTo(0, 0);
