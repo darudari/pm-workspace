@@ -1,8 +1,10 @@
-/* Workspace(#me) 시장 조사 탭: Steam 타워 디펜스 게임을 골라 나란히 비교하고, 노션에 붙일 표로 복사한다.
+/* Workspace(#me) 시장 조사 탭: Steam 타워 디펜스 게임을 찾고 정렬해 본다.
    데이터: data/defense_games.json (scripts/defense_games.py가 하루 한 번, 공개 Steam 수치만). AI 없음, 비용 0.
    고른 게임은 이 브라우저와 주소(?tab=market&g=번호,번호)에만 남는다. 서버로 보내는 것 없음 */
 (function () {
   const RAW = 'https://raw.githubusercontent.com/darudari/pm-workspace/main/data/defense_games.json', LOCAL = 'data/defense_games.json';
+  // 비교 박스(담기 · 나란히 비교 · 노션 표/링크 복사): 다른 곳에 쓰려고 이 탭에서만 뺐다 (2026-12-22 관리자 요청). 코드는 그대로 두고 true로 바꾸면 다시 보인다
+  const COMPARE = false;
   const MAX = 5, PAGE = 30;
   const HIDE = new Set(['전략', '인디', '액션', '캐주얼', '싱글 플레이어', '2D', '3D', '탑다운', '시뮬레이션', '전술', '건설', '어드벤처']);   // 너무 넓은 태그는 버튼에서 뺀다
   const $ = id => document.getElementById(id);
@@ -31,15 +33,15 @@
   }
   function drawList() {
     const el = $('mklist'); if (!el) return; const L = list();
-    el.innerHTML = `${L.length ? `<ul class="mklist">${L.slice(0, show).map(g => { const on = PICK.includes(g.id), full = !on && PICK.length >= MAX; return `<li>
+    el.innerHTML = `${L.length ? `<ul class="mklist${COMPARE ? '' : ' nopick'}">${L.slice(0, show).map(g => { const on = PICK.includes(g.id), full = !on && PICK.length >= MAX; return `<li>
        <div class="mkn"><a href="${url(g)}" target="_blank" rel="noopener">${esc(g.name)}</a><span>${esc(g.tags.slice(0, 4).join(' · '))}</span></div>
        ${COLS.slice(0, 5).map(([h, f]) => `<div class="mkc"><small>${h}</small>${esc(f(g))}</div>`).join('')}
-       <button type="button" class="mplink${on ? ' on' : ''}" data-pick="${g.id}" aria-pressed="${on}"${full ? ' disabled' : ''}>${on ? '담음' : '담기'}</button></li>`; }).join('')}</ul>${L.length > show ? '<button type="button" class="mplink mkmore" data-mk="more">더 보기</button>' : ''}` : '<p class="meempty">맞는 게임이 없어요.</p>'}`;
+       ${COMPARE ? `<button type="button" class="mplink${on ? ' on' : ''}" data-pick="${g.id}" aria-pressed="${on}"${full ? ' disabled' : ''}>${on ? '담음' : '담기'}</button>` : ''}</li>`; }).join('')}</ul>${L.length > show ? '<button type="button" class="mplink mkmore" data-mk="more">더 보기</button>' : ''}` : '<p class="meempty">맞는 게임이 없어요.</p>'}`;
   }
   function draw() {
     const el = $('mpmarket'); if (!el) return;
     const tags = D.combos.filter(c => !HIDE.has(c.tag)).slice(0, 14);
-    el.innerHTML = `<section class="mecard" id="mkpick"></section>
+    el.innerHTML = `${COMPARE ? '<section class="mecard" id="mkpick"></section>' : ''}
      <section class="mecard"><div class="mkbar"><input type="search" id="mkq" placeholder="게임·특징 찾기" aria-label="게임·특징 찾기">
        <select id="mksort" aria-label="정렬"><option value="reviews">리뷰 많은 순</option><option value="pos">긍정률 높은 순</option><option value="ccu">지금 동접 순</option><option value="date">최근 출시 순</option></select></div>
       <div class="mpchips mktags"><button type="button" data-fresh aria-pressed="false">최근 1년 신작</button>${tags.map(c => `<button type="button" data-tag="${esc(c.tag)}" aria-pressed="false">${esc(c.tag)}</button>`).join('')}</div>
