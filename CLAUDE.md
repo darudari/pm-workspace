@@ -3,7 +3,7 @@
 이 저장소는 공개다. 여기에는 메일, 실명, 비밀값(토큰·웹훅 주소)을 절대 쓰지 않는다.
 
 ## 0. 사이트가 둘로 나뉘어 있다 (2026-12-21)
-- **이 저장소(`pm-workspace`)** = Workspace 사이트 https://darudari.github.io/pm-workspace/ — 관리용: **오피스 · 일정 관리 · 마일스톤 · 회의 · 리포트** 탭. 화면 작업은 여기서 한다.
+- **이 저장소(`pm-workspace`)** = Workspace 사이트 https://darudari.github.io/pm-workspace/ — 관리용: **오피스 · 일정 관리 · 점검 · 공지 · 리포트** 탭. 화면 작업은 여기서 한다.
 - 게임 · 장르 비교 · 순위 변동 탭과 오피스의 Steam 분석(입력창·데모)은 2026-12-21 관리자 요청으로 **꺼 둠** (`me.js` `GAME_TABS`, `meoffice.js` `STEAM_TASK` = false). 다시 넣으라는 요청이 있을 때만 켠다.
 - **`tfd-pm-workspace`** = 업데이트 판단 AI 에이전트(퍼스트 디센던트 업무 화면). **포트폴리오로 제출한 사이트라 절대 건드리지 않는다.** 단, 데이터 자동 수집(`steam_games.json`, `study.json`, `study_schedule.json`)과 디스코드·회의록 스크립트(`scripts/study_notify.py`, `scripts/meeting_notes.py`, `apps_script/`)는 아직 그 저장소에 있다.
 - 이 사이트는 데이터를 `index.html`의 `window.WS_DATA`(= `tfd-pm-workspace` 사이트 주소)에서 읽는다. 같은 `darudari.github.io` 안이라 따로 설정이 필요 없다.
