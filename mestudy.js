@@ -4,6 +4,8 @@
    오피스(meoffice.js)는 'study:data' 이벤트로 같은 데이터를 받아 로봇 상태(작업·잠·충전)와 패널을 바꾼다.
    개인 링크: 주소?study=닉네임#me (이 브라우저가 기억) · ?study=admin 은 관리자 · ?study= (빈 값)은 잊기 */
 (function () {
+  // 일감 시작·완료는 노션 업무 DB에서 (15분 안에 여기로 들어옴). 구글 폼은 불참 신고 전용
+  const NOTION_TASKS = 'https://www.notion.so/43d44c9f3a20815395afc9cf1bf195ae';
   const ROBOT = { luda: '#105BFF', mint: '#13DDB1', pudding: '#FFBC00', popo: '#974DFF', mochi: '#FF6B8B', coco: '#FF7A32' };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const kst = (d = new Date()) => new Date(d.getTime() + 9 * 36e5);
@@ -55,11 +57,14 @@
     return out;
   }
   function events(S, sched, today) {
-    const nowHm = kst().toISOString().slice(11, 16), seen = new Set();
+    const nowHm = kst().toISOString().slice(11, 16), seen = new Map();
     return [...(S.events || []), ...(sched || []).map(s => ({ date: s.date, time: s.time, title: s.title, where: s.who }))]
       .filter(e => okDate(e.date) && (e.date > today || (e.date === today && (!e.time || e.time >= nowHm))))
       .sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')))
-      .filter(e => { const k = e.date + e.time + e.title; if (seen.has(k)) return false; seen.add(k); return true; });
+      // 같은 날짜·시간이면 같은 일정 (시트와 회의록에서 둘 다 들어옴): 하나로 합치고 제목은 더 자세한 쪽, 장소는 있는 쪽
+      .filter(e => { const k = e.date + '|' + (e.time || e.title); const o = seen.get(k);
+        if (!o) { seen.set(k, e); return true; }
+        if (String(e.title || '').length > String(o.title || '').length) o.title = e.title; if (!o.where && e.where) o.where = e.where; return false; });
   }
   function left(e, today) {
     if (!e) return '';
@@ -98,10 +103,11 @@
          ${absNext.length ? `<p class="msabs">불참 신고: ${absNext.map(esc).join(', ')}</p>` : ''}` : '<p class="meempty">예정된 일정이 없어요.</p>'}
        ${evs.length > 1 ? `<ul class="msweek">${evs.slice(1, 5).map(e => `<li><time>${md(e.date)}${e.time ? ' ' + esc(e.time) : ''}</time>${esc(e.title)}</li>`).join('')}</ul>` : ''}
       </section>
-      <section class="mecard"><div class="mech"><h3>${me ? esc(me.nick) + '님 할 일' : isAdmin ? '관리자' : '활동 기록'}</h3><small>일감 상태는 노션에서 · 불참 신고는 폼으로</small></div>
+      <section class="mecard"><div class="mech"><h3>${me ? esc(me.nick) + '님 할 일' : isAdmin ? '관리자' : '활동 기록'}</h3><small>일감은 노션 · 불참은 폼</small></div>
        ${me ? `<ul class="msnotes">${notes(me, S, today, next).map(n => `<li class="${n.k}">${esc(n.t)}</li>`).join('')}</ul>` : ''}
        ${isAdmin ? `<p class="msadm">개인 링크: ${S.members.filter(m => m.id !== 'admin').map(m => `<code>?study=${esc(m.nick)}#me</code>`).join(' ')}</p><p class="msadm">개인 링크는 보기와 불참 신고 폼만 돼요. 일감은 노션에서 바뀌면 15분 안에 여기로 들어와요. 일정·구성은 관리 시트에서만 바꿔요.</p>` : ''}
-       ${form ? `<a class="msbtn" href="${esc(form)}" target="_blank" rel="noopener">불참 신고 · 활동 기록</a>` : '<span class="msbtn off">활동 기록 폼 준비 중</span>'}
+       <div class="msbtns"><a class="msbtn" href="${NOTION_TASKS}" target="_blank" rel="noopener">일감 기록 (노션)</a>
+       ${form ? `<a class="msbtn ghost" href="${esc(form)}" target="_blank" rel="noopener">불참 신고</a>` : '<span class="msbtn off">불참 신고 폼 준비 중</span>'}</div>
       </section>
      </div>
      <section class="mecard"><div class="mech"><h3>멤버</h3><small>오피스의 같은 색 로봇이 이 상태대로 움직여요</small></div>
@@ -120,6 +126,11 @@
     const [S, sc] = await Promise.all([get('study.json'), get('study_schedule.json')]);
     if (!S) { window.__study = null; draw(null); return; }
     S.members = S.members || []; S.tasks = S.tasks || []; S.absences = S.absences || [];
+    // 같은 사람·같은 일감·같은 마감이 여러 줄이면 하나만 (노션 동기화로 겹친 줄). 더 진행된 상태를 남긴다
+    const RANK = { done: 2, doing: 1, todo: 0 }, one = new Map();
+    S.tasks.forEach(t => { const k = [t.who, String(t.title || '').trim(), t.due].join('|'), o = one.get(k);
+      if (!o || (RANK[t.status] || 0) > (RANK[o.status] || 0) || (!o.who && t.who)) one.set(k, t); });
+    S.tasks = [...one.values()];
     // 사업PM될래용(관리자)이 맡은 일감이 있으면 멤버 목록·일감 일정표 맨 앞에 같이 보여 준다 (오피스 로봇 연결은 메인 로봇 그대로)
     if (S.tasks.some(t => t.who === 'admin') && !S.members.some(m => m.id === 'admin')) S.members.unshift({ id: 'admin', nick: S.admin?.nick || '사업PM될래용', robot: 'luda' });
     const today = todayIso(), evs = events(S, sc?.items || [], today), next = evs[0];

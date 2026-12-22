@@ -36,6 +36,9 @@
 #view-me .msbtn{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;border-radius:999px;background:var(--o-main);color:#fff;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 8px 20px rgba(16,91,255,.28);transition:all .3s ease-in-out}
 #view-me .msbtn:hover{background:#003BCB}
 #view-me .msbtn.off{background:#fff;color:var(--o-mu);border:1px solid rgba(36,36,46,.1);box-shadow:none;font-weight:600}
+#view-me .msbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#view-me .msbtn.ghost{background:rgba(255,255,255,.58);color:var(--o-main);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 20px rgba(96,84,150,.16)}
+#view-me .msbtn.ghost:hover{background:#fff}
 #view-me .msmems{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 #view-me .msm{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 9px;padding:12px 14px;border-radius:22px;background:var(--o-card);border:1px solid var(--o-line)}
 #view-me .msm.me{border-color:rgba(16,91,255,.55);box-shadow:0 0 0 3px rgba(16,91,255,.1)}
