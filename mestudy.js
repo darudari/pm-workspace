@@ -22,6 +22,8 @@
   if (q.has('study')) { const v = q.get('study').trim(); try { v ? localStorage.setItem('study-me', v) : localStorage.removeItem('study-me'); } catch {} }
   let ME = ''; try { ME = q.get('study') ?? localStorage.getItem('study-me') ?? ''; } catch { ME = q.get('study') || ''; }
   ME = ME.trim().toLowerCase();
+  // 멤버 개인 링크(?study=닉네임) 기능 스위치 — 2026-12-22 관리자 요청으로 잠시 꺼 둠. 다시 쓰려면 true.
+  const PERSONAL_LINKS = false;
 
   // ---------- 규칙 (AI 없음)
   const mine = (S, m) => S.tasks.filter(t => t.who === m.id);
@@ -136,7 +138,7 @@
     if (S.tasks.some(t => t.who === 'admin') && !S.members.some(m => m.id === 'admin')) S.members.unshift({ id: 'admin', nick: S.admin?.nick || '사업PM될래용', robot: 'luda' });
     const today = todayIso(), evs = events(S, sc?.items || [], today), next = evs[0];
     const isAdmin = ME === 'admin' || (ME && ME === String(S.admin?.nick || '').toLowerCase());
-    const me = isAdmin || !ME ? null : S.members.find(m => m.nick.toLowerCase() === ME || m.id.toLowerCase() === ME) || null;
+    const me = isAdmin || !ME || !PERSONAL_LINKS ? null : S.members.find(m => m.nick.toLowerCase() === ME || m.id.toLowerCase() === ME) || null;
     let form = /^https:\/\//.test(S.form_url || '') ? S.form_url : '';
     if (form && me && S.form_name_entry) form += (form.includes('?') ? '&' : '?') + 'usp=pp_url&' + encodeURIComponent(S.form_name_entry) + '=' + encodeURIComponent(me.nick);
     const st = { S, today, evs, next, me, isAdmin, form, left: () => left(next, today), md, status: m => status(m, S, today), bubble: m => bubble(m, S, today), notes: m => notes(m, S, today, next) };
