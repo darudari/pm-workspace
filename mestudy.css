@@ -18,8 +18,8 @@
 #view-me .mestudy .meempty{color:var(--o-mu);font-size:14px;padding:4px 0}
 #view-me .mestudy em{color:var(--o-mu)}
 #view-me .mestudy .megrid.g2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
-#view-me .mestudy .megrid.mstop{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.85fr);align-items:stretch}
-#view-me .mestudy .mstop>.mecard{display:flex;flex-direction:column}
+#view-me .mestudy .megrid.mstop{grid-template-columns:minmax(0,1fr) 240px 240px;align-items:stretch}
+#view-me .mestudy .mstop>.mecard{display:flex;flex-direction:column;min-height:200px}
 #view-me .mestudy .mstop .msbtn{margin-top:auto}
 #view-me .msev{margin:2px 0 0;display:flex;flex-direction:column;gap:4px}
 #view-me .msev b{font-size:24px;line-height:1.3;font-weight:800}

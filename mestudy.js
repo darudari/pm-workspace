@@ -103,13 +103,11 @@
          ${absNext.length ? `<p class="msabs">불참 신고: ${absNext.map(esc).join(', ')}</p>` : ''}` : '<p class="meempty">예정된 일정이 없어요.</p>'}
        ${evs.length > 1 ? `<ul class="msweek">${evs.slice(1, 5).map(e => `<li><time>${md(e.date)}${e.time ? ' ' + esc(e.time) : ''}</time>${esc(e.title)}</li>`).join('')}</ul>` : ''}
       </section>
-      <section class="mecard"><div class="mech"><h3>${me ? esc(me.nick) + '님 할 일' : isAdmin ? '관리자' : '활동 기록'}</h3><small>일감 시작·완료는 노션에서</small></div>
+      <section class="mecard"><div class="mech"><h3>${me ? esc(me.nick) + '님 할 일' : isAdmin ? '관리자' : '일감 기록'}</h3></div>
        ${me ? `<ul class="msnotes">${notes(me, S, today, next).map(n => `<li class="${n.k}">${esc(n.t)}</li>`).join('')}</ul>` : ''}
-       ${isAdmin ? `<p class="msadm">개인 링크: ${S.members.filter(m => m.id !== 'admin').map(m => `<code>?study=${esc(m.nick)}#me</code>`).join(' ')}</p><p class="msadm">개인 링크는 보기와 불참 신고 폼만 돼요. 일감은 노션에서 바뀌면 15분 안에 여기로 들어와요. 일정·구성은 관리 시트에서만 바꿔요.</p>` : ''}
        <a class="msbtn" href="${NOTION_TASKS}" target="_blank" rel="noopener">일감 기록 (노션)</a>
       </section>
-      <section class="mecard msabsent"><div class="mech"><h3>회의 불참 신청하기</h3><small>사유는 관리자만 봐요</small></div>
-       <p class="msadm">못 오는 회의가 있으면 미리 알려 주세요. 구글 로그인이 필요해요.</p>
+      <section class="mecard msabsent"><div class="mech"><h3>회의 불참 신청하기</h3></div>
        ${form ? `<a class="msbtn" href="${esc(form)}" target="_blank" rel="noopener">불참 폼</a>` : '<span class="msbtn off">불참 폼 준비 중</span>'}
       </section>
      </div>
