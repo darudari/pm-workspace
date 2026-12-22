@@ -84,3 +84,37 @@
  #view-me .mkn{grid-column:1/-1}
  #view-me .mkc{text-align:left}
 }
+/* 밸런스 · 플레이테스트 탭 (melab.js) */
+#view-me .mbres .mech{flex-wrap:wrap}
+#view-me .mestudy .mbres h3{font-size:24px;font-weight:800;margin-right:auto}
+#view-me .mbres .mplink{margin:0}
+#view-me .mbres .msbtn{border:0;margin:0;min-height:42px;padding:0 20px;font-family:inherit;font-size:14px;cursor:pointer}
+#view-me .mbbars{display:flex;gap:4px;height:170px;margin:14px 0 10px}
+#view-me .mbbars>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px}
+#view-me .mbbars span{flex:1;width:100%;max-width:34px;display:flex;align-items:flex-end;border-radius:8px;background:rgba(36,36,46,.07);overflow:hidden}
+#view-me .mbbars i{display:block;width:100%;background:var(--o-main)}
+#view-me .mbbars .mbad span{background:#FF6B8B}
+#view-me .mbbars .mboff{opacity:.45}
+#view-me .mbbars time{white-space:nowrap;font-size:12px;color:var(--o-mu);font-variant-numeric:tabular-nums}
+#view-me .mbsum{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;font-size:14.5px;color:var(--o-mu)}
+#view-me .mbsum b{color:var(--o-tx)}
+#view-me .mbtw{overflow-x:auto}
+#view-me .mbtw table{width:100%;border-collapse:collapse;font-size:14px}
+#view-me .mbtw th{padding:4px 6px;text-align:left;font-weight:600;font-size:13px;color:var(--o-mu);white-space:nowrap}
+#view-me .mbtw td{padding:4px 6px;vertical-align:middle;font-weight:600;font-variant-numeric:tabular-nums}
+#view-me .mbtw input,#view-me .mbf input,#view-me .mpask input,#view-me .mpask textarea{width:100%;min-width:76px;min-height:42px;box-sizing:border-box;padding:8px 14px;border-radius:14px;border:1px solid var(--o-line);background:rgba(255,255,255,.75);color:var(--o-tx);font:inherit;font-size:14.5px}
+#view-me .mbx{border:0;background:none;color:var(--o-mu);font:inherit;font-size:18px;cursor:pointer;padding:6px 8px}
+#view-me .mbf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#view-me .mbf span,#view-me .mpask label span,#view-me .mpask legend{display:block;margin:0 0 6px;padding:0;font-size:14px;font-weight:600;color:var(--o-tx)}
+#view-me .mestudy .mpgo{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#view-me .mpgo p{margin:4px 0 0;color:var(--o-mu);font-size:14.5px}
+#view-me .mpgo .msbtn{margin:0;padding:0 26px;white-space:nowrap}
+#view-me .mpask{display:grid;gap:18px}
+#view-me .mpask fieldset{border:0;margin:0;padding:0}
+#view-me .mpask .mktags{margin:0}
+#view-me .mpask textarea{resize:vertical;line-height:1.5}
+#view-me .mpsend{border:0;margin-top:18px;padding:0 26px;font-family:inherit;cursor:pointer}
+/* 탭이 8개: 좁으면 아이콘을 숨기고, 더 좁으면 옆으로 민다 */
+@media (max-width:1320px){#view-me .mehd .metabs button svg{display:none}#view-me .mehd .metabs button{padding:9px 13px;white-space:nowrap}}
+@media (max-width:820px){#view-me .mehd .metabs{gap:2px;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}#view-me .mehd .metabs button{flex:1 0 auto;padding:9px 10px}}
+@media (max-width:600px){#view-me .mbbars{gap:3px}#view-me .mbbars time{height:16px}#view-me .mbbars>div:not(:first-child):not(:nth-child(5n)) time{visibility:hidden}#view-me .mbtw input{min-width:64px;padding:8px 10px}}
