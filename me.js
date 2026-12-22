@@ -80,13 +80,15 @@
     const bell = $('mebell'); if (bell) bell.style.display = 'none';      // 벨 = 오늘 순위 변동 → 같이 숨김
   }
 
+  // 아래 파일에도 index.html의 me.js 버전(?v=)을 붙인다: 새로 올렸을 때 옛 파일이 섞이지 않게
+  const VER = (document.querySelector('script[src*="me.js?"]')?.getAttribute('src') || '').replace(/^[^?]*/, '');
   // 일정 관리 탭 (mestudy.js · mestudy.css): Workspace 안에서만 불러온다
-  { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'mestudy.css'; document.head.append(l);
-    const sc = document.createElement('script'); sc.src = 'mestudy.js'; document.head.append(sc); }
-  { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'meproj.css'; document.head.append(l);
-    const sc = document.createElement('script'); sc.src = 'meproj.js'; document.head.append(sc);
-    const mk = document.createElement('script'); mk.src = 'memarket.js'; document.head.append(mk);
-    const lb = document.createElement('script'); lb.src = 'melab.js'; document.head.append(lb); }
+  { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'mestudy.css' + VER; document.head.append(l);
+    const sc = document.createElement('script'); sc.src = 'mestudy.js' + VER; document.head.append(sc); }
+  { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'meproj.css' + VER; document.head.append(l);
+    const sc = document.createElement('script'); sc.src = 'meproj.js' + VER; document.head.append(sc);
+    const mk = document.createElement('script'); mk.src = 'memarket.js' + VER; document.head.append(mk);
+    const lb = document.createElement('script'); lb.src = 'melab.js' + VER; document.head.append(lb); }
 
   // ---------- 데이터
   async function load() {
