@@ -133,7 +133,9 @@
     const RANK = { done: 2, doing: 1, todo: 0 }, one = new Map();
     S.tasks.forEach(t => { const k = [t.who, String(t.title || '').trim(), t.due].join('|'), o = one.get(k);
       if (!o || (RANK[t.status] || 0) > (RANK[o.status] || 0) || (!o.who && t.who)) one.set(k, t); });
-    S.tasks = [...one.values()];
+    // 담당이 빈 줄은 같은 일감·마감에 담당이 있는 줄이 있으면 뺀다
+    const owned = new Set([...one.values()].filter(t => t.who).map(t => String(t.title || '').trim() + '|' + t.due));
+    S.tasks = [...one.values()].filter(t => t.who || !owned.has(String(t.title || '').trim() + '|' + t.due));
     // 사업PM될래용(관리자)이 맡은 일감이 있으면 멤버 목록·일감 일정표 맨 앞에 같이 보여 준다 (오피스 로봇 연결은 메인 로봇 그대로)
     if (S.tasks.some(t => t.who === 'admin') && !S.members.some(m => m.id === 'admin')) S.members.unshift({ id: 'admin', nick: S.admin?.nick || '사업PM될래용', robot: 'luda' });
     const today = todayIso(), evs = events(S, sc?.items || [], today), next = evs[0];
